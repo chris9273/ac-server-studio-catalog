@@ -84,10 +84,25 @@
             "minLength": 2,
             "maxLength": 60
           },
-          "directDownloadUrl": {
-            "type": "string",
-            "format": "uri",
-            "pattern": "^https://"
+          "extraLinks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "url"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 80
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                }
+              }
+            }
           },
           "cmDownloadUrl": {
             "type": "string",

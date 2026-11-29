@@ -101,8 +101,23 @@ function validateCatalog(data) {
     if (typeof m.siteLabel !== 'string' || m.siteLabel.length < 2 || m.siteLabel.length > 60) {
       errors.push(`${label}: siteLabel must be 2–60 characters.`);
     }
-    if (m.directDownloadUrl !== undefined && (typeof m.directDownloadUrl !== 'string' || !m.directDownloadUrl.startsWith('https://'))) {
-      errors.push(`${label}: directDownloadUrl must start with https://.`);
+    if (m.extraLinks !== undefined) {
+      if (!Array.isArray(m.extraLinks)) {
+        errors.push(`${label}: extraLinks must be an array.`);
+      } else {
+        m.extraLinks.forEach((link, li) => {
+          if (!link || typeof link !== 'object') {
+            errors.push(`${label}: extraLinks[${li}] must be an object.`);
+            return;
+          }
+          if (typeof link.label !== 'string' || link.label.trim().length < 2 || link.label.trim().length > 80) {
+            errors.push(`${label}: extraLinks[${li}].label must be 2–80 characters.`);
+          }
+          if (typeof link.url !== 'string' || !link.url.startsWith('https://')) {
+            errors.push(`${label}: extraLinks[${li}].url must start with https://.`);
+          }
+        });
+      }
     }
     if (m.cmDownloadUrl !== undefined && (typeof m.cmDownloadUrl !== 'string' || !m.cmDownloadUrl.startsWith('https://'))) {
       errors.push(`${label}: cmDownloadUrl must start with https://.`);
@@ -138,9 +153,6 @@ function validateCatalog(data) {
 
 function cleanCatalog(raw) {
   const today = new Date().toISOString().slice(0, 10);
-  const allowedHosts = Array.isArray(raw.allowedDownloadHosts)
-    ? [...new Set(raw.allowedDownloadHosts.map((h) => String(h).trim().toLowerCase()).filter(Boolean))]
-    : [];
 
   const ruleKeys = ['carPrefixes', 'carIds', 'carSubstrings', 'trackPrefixes', 'trackIds', 'trackSubstrings'];
   const mods = (raw.mods || []).map((m) => {
@@ -155,8 +167,15 @@ function cleanCatalog(raw) {
       siteUrl: String(m.siteUrl || '').trim(),
       siteLabel: String(m.siteLabel || '').trim(),
     };
-    if (m.directDownloadUrl && String(m.directDownloadUrl).trim()) {
-      out.directDownloadUrl = String(m.directDownloadUrl).trim();
+    const extraLinks = (Array.isArray(m.extraLinks) ? m.extraLinks : [])
+      .filter((l) => l && typeof l === 'object')
+      .map((l) => ({
+        label: String(l.label || '').trim(),
+        url: String(l.url || '').trim(),
+      }))
+      .filter((l) => l.label && l.url.startsWith('https://'));
+    if (extraLinks.length > 0) {
+      out.extraLinks = extraLinks;
     }
     if (m.cmDownloadUrl && String(m.cmDownloadUrl).trim()) {
       out.cmDownloadUrl = String(m.cmDownloadUrl).trim();
@@ -194,7 +213,6 @@ function cleanCatalog(raw) {
   return {
     schemaVersion: 1,
     updatedAt: today,
-    allowedDownloadHosts: allowedHosts,
     mods,
   };
 }
