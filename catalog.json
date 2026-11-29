@@ -10,6 +10,25 @@
   ],
   "mods": [
     {
+      "id": "new-mod-8013",
+      "name": "New Mod",
+      "author": "Author",
+      "category": "map",
+      "image": "images/new-mod-8013.png",
+      "summary": "Short one-line summary of what this mod adds.",
+      "description": "Longer description shown on the mod details page explaining why players will enjoy it.",
+      "siteUrl": "https://www.overtake.gg/",
+      "siteLabel": "OverTake.gg",
+      "cmVersionSource": "ui_json",
+      "installNotes": [
+        "Download the archive from the link above and drag-and-drop it into AC Server Studio."
+      ],
+      "tags": [
+        "Freeroam"
+      ],
+      "installRules": {}
+    },
+    {
       "id": "srp-traffic-pack",
       "name": "Shutoko Revival Project Traffic Pack",
       "author": "SRP Community",
@@ -28,9 +47,18 @@
         "Extracting a .7z this large works best with 7-Zip installed (7-zip.org).",
         "Once installed, it automatically appears in AI Traffic Car Packs so you can add the whole pack in one click."
       ],
-      "tags": ["Low-Poly", "JDM Highway", "High FPS", "AssettoServer Ready"],
+      "tags": [
+        "Low-Poly",
+        "JDM Highway",
+        "High FPS",
+        "AssettoServer Ready"
+      ],
       "installRules": {
-        "carPrefixes": ["traffic_", "srp_traffic", "srp_"]
+        "carPrefixes": [
+          "traffic_",
+          "srp_traffic",
+          "srp_"
+        ]
       }
     },
     {
@@ -51,9 +79,16 @@
         "Click Download & Install to fetch High Force (.zip, about 1.4 GB) and install it into assettocorsa/content/tracks.",
         "Select the 2-way traffic layout on the Track tab, then click Sync Spline in AI Traffic & CSP."
       ],
-      "tags": ["UK B-Roads", "2-Way Traffic", "Freeroam"],
+      "tags": [
+        "UK B-Roads",
+        "2-Way Traffic",
+        "Freeroam"
+      ],
       "installRules": {
-        "trackSubstrings": ["high_force", "highforce"]
+        "trackSubstrings": [
+          "high_force",
+          "highforce"
+        ]
       }
     },
     {
@@ -74,9 +109,16 @@
         "Drop the .7z / .zip archive into the installer below (large archive - give it a moment to extract).",
         "Use the SRP Highway preset in AI Traffic & CSP for ideal multi-lane expressway speeds."
       ],
-      "tags": ["Tokyo Highway", "Multi-Lane", "Night Cruise"],
+      "tags": [
+        "Tokyo Highway",
+        "Multi-Lane",
+        "Night Cruise"
+      ],
       "installRules": {
-        "trackSubstrings": ["shuto", "srp"]
+        "trackSubstrings": [
+          "shuto",
+          "srp"
+        ]
       }
     },
     {
@@ -96,9 +138,16 @@
         "Download LA Canyons from OverTake.gg and drag-and-drop the archive below.",
         "Pair with the LA Canyons / PCH preset in AI Traffic & CSP for smooth canyon cornering."
       ],
-      "tags": ["Canyon", "2-Way Traffic", "California"],
+      "tags": [
+        "Canyon",
+        "2-Way Traffic",
+        "California"
+      ],
       "installRules": {
-        "trackSubstrings": ["la_canyons", "lacanyons"]
+        "trackSubstrings": [
+          "la_canyons",
+          "lacanyons"
+        ]
       }
     },
     {
@@ -118,10 +167,18 @@
         "Download Pacific Coast from OverTake.gg and drop the archive into the installer below.",
         "Enable Two-Way Traffic or pick the LA Canyons / PCH preset."
       ],
-      "tags": ["Coastal Highway", "2-Way Traffic", "Scenic"],
+      "tags": [
+        "Coastal Highway",
+        "2-Way Traffic",
+        "Scenic"
+      ],
       "installRules": {
-        "trackSubstrings": ["pacific_coast"],
-        "trackIds": ["pch"]
+        "trackIds": [
+          "pch"
+        ],
+        "trackSubstrings": [
+          "pacific_coast"
+        ]
       }
     },
     {
@@ -141,9 +198,16 @@
         "Download Union Island from OverTake.gg and drop the archive into the installer below.",
         "Pair with the Chill Island preset for relaxed two-way tropical cruising."
       ],
-      "tags": ["Island", "Chill Cruise", "2-Way Traffic"],
+      "tags": [
+        "Island",
+        "Chill Cruise",
+        "2-Way Traffic"
+      ],
       "installRules": {
-        "trackSubstrings": ["union_island", "unionisland"]
+        "trackSubstrings": [
+          "union_island",
+          "unionisland"
+        ]
       }
     }
   ]
