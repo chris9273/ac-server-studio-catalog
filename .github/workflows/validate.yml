@@ -1,0 +1,67 @@
+name: Validate Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ajv-cli
+        run: npm install -g ajv-cli ajv-formats
+
+      - name: Validate catalog.json against schema.json
+        run: ajv validate --spec=draft2020 -c ajv-formats -s schema.json -d catalog.json
+
+      - name: Check unique IDs, image paths, and allowed download hosts
+        run: |
+          node -e '
+            const fs = require("fs");
+            const catalog = JSON.parse(fs.readFileSync("catalog.json", "utf8"));
+            const allowedHosts = new Set([
+              "files.shutokorevivalproject.com",
+              "drive.usercontent.google.com",
+              "github.com",
+              "objects.githubusercontent.com",
+              "release-assets.githubusercontent.com",
+              ...(catalog.allowedDownloadHosts || []),
+            ]);
+            const seen = new Set();
+            let errors = 0;
+            for (const mod of catalog.mods) {
+              if (seen.has(mod.id)) {
+                console.error("Duplicate mod id:", mod.id);
+                errors++;
+              }
+              seen.add(mod.id);
+              if (mod.image.startsWith("images/") && !fs.existsSync(mod.image)) {
+                console.error("Missing image file for", mod.id, ":", mod.image);
+                errors++;
+              }
+              if (mod.directDownloadUrl) {
+                const host = new URL(mod.directDownloadUrl).hostname.toLowerCase();
+                if (!allowedHosts.has(host)) {
+                  console.error("Disallowed directDownloadUrl host for", mod.id, ":", host);
+                  errors++;
+                }
+              }
+              const r = mod.installRules || {};
+              const ruleCount = ["carPrefixes","carIds","carSubstrings","trackPrefixes","trackIds","trackSubstrings"]
+                .reduce((n, k) => n + (Array.isArray(r[k]) ? r[k].length : 0), 0);
+              if (ruleCount === 0) {
+                console.error("Mod has empty installRules:", mod.id);
+                errors++;
+              }
+            }
+            if (errors > 0) process.exit(1);
+            console.log(`Validated ${catalog.mods.length} mods successfully.`);
+          '

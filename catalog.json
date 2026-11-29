@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-29",
+  "allowedDownloadHosts": [
+    "files.shutokorevivalproject.com",
+    "drive.usercontent.google.com",
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "mods": [
+    {
+      "id": "srp-traffic-pack",
+      "name": "Shutoko Revival Project Traffic Pack",
+      "author": "SRP Community",
+      "category": "traffic-pack",
+      "image": "images/srp-traffic-pack.jpg",
+      "summary": "Lightweight, FPS-friendly Japanese highway traffic cars built specifically for AssettoServer.",
+      "description": "The gold-standard low-poly traffic car pack for Assetto Corsa multiplayer freeroam. Features optimized meshes and LODs so you can run 20-30+ AI traffic cars around players without tanking FPS.",
+      "siteUrl": "https://shutokorevivalproject.com/",
+      "siteLabel": "shutokorevivalproject.com",
+      "directDownloadUrl": "https://files.shutokorevivalproject.com/SRP_Car_Pack_3.6.7z",
+      "cmDownloadUrl": "https://files.shutokorevivalproject.com/SRP_Car_Pack_3.6.7z",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "SRP Highway",
+      "installNotes": [
+        "Click Download & Install to fetch SRP Car Pack 3.6 (.7z, about 4.8 GB) and install it into assettocorsa/content/cars.",
+        "Extracting a .7z this large works best with 7-Zip installed (7-zip.org).",
+        "Once installed, it automatically appears in AI Traffic Car Packs so you can add the whole pack in one click."
+      ],
+      "tags": ["Low-Poly", "JDM Highway", "High FPS", "AssettoServer Ready"],
+      "installRules": {
+        "carPrefixes": ["traffic_", "srp_traffic", "srp_"]
+      }
+    },
+    {
+      "id": "map-high-force",
+      "name": "High Force",
+      "author": "Brun",
+      "category": "map",
+      "image": "images/map-high-force.jpg",
+      "summary": "Sprawling UK countryside B-roads with built-in 2-way traffic layout and elevation changes.",
+      "description": "One of the best British open-road freeroam maps in Assetto Corsa. Features stone walls, sweeping moorland B-roads, villages, and a built-in two-way AI traffic layout that works brilliantly with AssettoServer.",
+      "siteUrl": "https://www.overtake.gg/downloads/high-force.30347/",
+      "siteLabel": "OverTake.gg",
+      "directDownloadUrl": "https://drive.usercontent.google.com/download?id=1-enIFDr6o2TOF_F-iKn4rlklcgXCPqMS&export=download&confirm=t",
+      "cmDownloadUrl": "https://drive.usercontent.google.com/download?id=1-enIFDr6o2TOF_F-iKn4rlklcgXCPqMS&export=download&confirm=t",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "High Force 2-Way",
+      "installNotes": [
+        "Click Download & Install to fetch High Force (.zip, about 1.4 GB) and install it into assettocorsa/content/tracks.",
+        "Select the 2-way traffic layout on the Track tab, then click Sync Spline in AI Traffic & CSP."
+      ],
+      "tags": ["UK B-Roads", "2-Way Traffic", "Freeroam"],
+      "installRules": {
+        "trackSubstrings": ["high_force", "highforce"]
+      }
+    },
+    {
+      "id": "map-srp",
+      "name": "Shutoko Revival Project (SRP)",
+      "author": "SRP Team",
+      "category": "map",
+      "image": "images/map-srp.jpg",
+      "summary": "Massive recreation of Tokyo's Shuto Expressway network - the #1 highway traffic freeroam map.",
+      "description": "Over 180 km of interconnected Tokyo expressways, tunnels, parking areas (PA), and C1 loop. Built from the ground up for online freeroam cruising and multi-lane AssettoServer AI traffic.",
+      "siteUrl": "https://shutokorevivalproject.com/",
+      "siteLabel": "shutokorevivalproject.com",
+      "cmDownloadUrl": "https://shutokorevivalproject.com/",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "SRP Highway",
+      "installNotes": [
+        "Download the main SRP track release from shutokorevivalproject.com.",
+        "Drop the .7z / .zip archive into the installer below (large archive - give it a moment to extract).",
+        "Use the SRP Highway preset in AI Traffic & CSP for ideal multi-lane expressway speeds."
+      ],
+      "tags": ["Tokyo Highway", "Multi-Lane", "Night Cruise"],
+      "installRules": {
+        "trackSubstrings": ["shuto", "srp"]
+      }
+    },
+    {
+      "id": "map-la-canyons",
+      "name": "LA Canyons",
+      "author": "Phoenix77",
+      "category": "map",
+      "image": "images/map-la-canyons.jpg",
+      "summary": "42 km of iconic San Gabriel Mountain canyon roads north of Los Angeles with 2-way traffic.",
+      "description": "Meticulously modeled real-world California canyon roads featuring fast sweepers, tight hairpins, and scenic mountain overlooks. Includes dedicated two-way traffic layouts.",
+      "siteUrl": "https://www.overtake.gg/downloads/la-canyons.15067/",
+      "siteLabel": "OverTake.gg",
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/la-canyons.15067/",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "LA Canyons / PCH",
+      "installNotes": [
+        "Download LA Canyons from OverTake.gg and drag-and-drop the archive below.",
+        "Pair with the LA Canyons / PCH preset in AI Traffic & CSP for smooth canyon cornering."
+      ],
+      "tags": ["Canyon", "2-Way Traffic", "California"],
+      "installRules": {
+        "trackSubstrings": ["la_canyons", "lacanyons"]
+      }
+    },
+    {
+      "id": "map-pacific-coast",
+      "name": "Pacific Coast Highway (PCH)",
+      "author": "Phoenix77",
+      "category": "map",
+      "image": "images/map-pacific-coast.jpg",
+      "summary": "23 km scenic recreation of California Highway 1 along the rugged Pacific coastline.",
+      "description": "Sweeping coastal bends, ocean cliffs, and wide-open views along Highway 1. Works great for sunset cruises with two-way AI traffic and CSP WeatherFX.",
+      "siteUrl": "https://www.overtake.gg/downloads/pacific-coast.12087/",
+      "siteLabel": "OverTake.gg",
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/pacific-coast.12087/",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "LA Canyons / PCH",
+      "installNotes": [
+        "Download Pacific Coast from OverTake.gg and drop the archive into the installer below.",
+        "Enable Two-Way Traffic or pick the LA Canyons / PCH preset."
+      ],
+      "tags": ["Coastal Highway", "2-Way Traffic", "Scenic"],
+      "installRules": {
+        "trackSubstrings": ["pacific_coast"],
+        "trackIds": ["pch"]
+      }
+    },
+    {
+      "id": "map-union-island",
+      "name": "Union Island",
+      "author": "Benobro",
+      "category": "map",
+      "image": "images/map-union-island.jpg",
+      "summary": "Tropical Caribbean island freeroam with 30+ km of coastal roads, beaches, and villages.",
+      "description": "A scratch-built tropical island paradise with varied elevation, tight town streets, and relaxed coastal roads. Ideal for chill freeroam cruises with friends.",
+      "siteUrl": "https://www.overtake.gg/downloads/union-island.45276/",
+      "siteLabel": "OverTake.gg",
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/union-island.45276/",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "Chill Island",
+      "installNotes": [
+        "Download Union Island from OverTake.gg and drop the archive into the installer below.",
+        "Pair with the Chill Island preset for relaxed two-way tropical cruising."
+      ],
+      "tags": ["Island", "Chill Cruise", "2-Way Traffic"],
+      "installRules": {
+        "trackSubstrings": ["union_island", "unionisland"]
+      }
+    }
+  ]
+}
