@@ -128,8 +128,8 @@ function validateCatalog(data) {
         }
       });
     }
-    if (!m.installRules || typeof m.installRules !== 'object' || Array.isArray(m.installRules)) {
-      errors.push(`${label}: installRules must be an object.`);
+    if (m.installRules !== undefined && (!m.installRules || typeof m.installRules !== 'object' || Array.isArray(m.installRules))) {
+      errors.push(`${label}: installRules must be an object when provided.`);
     }
   });
 
@@ -185,7 +185,9 @@ function cleanCatalog(raw) {
         .filter(Boolean);
       if (list.length > 0) rules[k] = list;
     }
-    out.installRules = rules;
+    if (Object.keys(rules).length > 0) {
+      out.installRules = rules;
+    }
     return out;
   });
 
@@ -295,11 +297,27 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 400, { ok: false, errors });
         return;
       }
+      // Remove any local images/<file> that belonged to a deleted mod and is no longer referenced.
+      const removedImages = [];
+      try {
+        const prev = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+        const nextImgs = new Set(cleaned.mods.map((m) => m.image));
+        for (const m of prev.mods || []) {
+          if (typeof m.image === 'string' && m.image.startsWith('images/') && !nextImgs.has(m.image)) {
+            const full = path.join(IMAGES_DIR, path.basename(m.image));
+            if (fs.existsSync(full) && fs.statSync(full).isFile()) {
+              fs.unlinkSync(full);
+              removedImages.push(m.image);
+            }
+          }
+        }
+      } catch {}
+
       const tmp = `${CATALOG_PATH}.tmp`;
       fs.writeFileSync(tmp, JSON.stringify(cleaned, null, 2) + '\n', 'utf8');
       fs.renameSync(tmp, CATALOG_PATH);
       const git = await getGitSummary();
-      sendJson(res, 200, { ok: true, catalog: cleaned, git });
+      sendJson(res, 200, { ok: true, catalog: cleaned, images: listImages(), removedImages, git });
       return;
     }
 
@@ -339,7 +357,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/git-push') {
       const { message } = await readJsonBody(req);
       const commitMsg = String(message || '').trim() || `Update mods catalog (${new Date().toISOString().slice(0, 10)})`;
-      await runGit(['add', 'catalog.json', 'images']);
+      await runGit(['add', '-A', 'catalog.json', 'images']);
       const statusAfterAdd = await runGit(['status', '--short', 'catalog.json', 'images']);
       let commitOut = '';
       if (statusAfterAdd.stdout) {

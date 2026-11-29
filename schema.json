@@ -39,8 +39,7 @@
           "siteUrl",
           "siteLabel",
           "installNotes",
-          "tags",
-          "installRules"
+          "tags"
         ],
         "properties": {
           "id": {

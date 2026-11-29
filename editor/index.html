@@ -453,8 +453,8 @@
         </div>
 
         <div class="card">
-          <h2>Install Detection Rules</h2>
-          <p class="help">Comma-separated folder prefixes, exact IDs, or substrings used to detect if the mod is installed.</p>
+          <h2>Install Detection Rules (Optional)</h2>
+          <p class="help">Optional comma-separated folder prefixes, exact IDs, or substrings used to detect if the mod is installed. Leave blank if not needed.</p>
           <div class="grid-3">
             <div class="field"><label>carPrefixes</label><input type="text" id="r_carPrefixes" value="${esc((rules.carPrefixes || []).join(', '))}" /></div>
             <div class="field"><label>carIds</label><input type="text" id="r_carIds" value="${esc((rules.carIds || []).join(', '))}" /></div>
@@ -581,13 +581,15 @@
         }
         state.errors = [];
         state.catalog = res.catalog;
+        if (Array.isArray(res.images)) state.images = res.images;
         state.git = res.git;
         state.dirty = false;
         updateHeader();
         renderList();
         renderEditor();
         flashBtn(btn, 'Saved!');
-        toast('Saved catalog.json');
+        const imgMsg = res.removedImages?.length ? ` (removed ${res.removedImages.length} unused image${res.removedImages.length === 1 ? '' : 's'})` : '';
+        toast(`Saved catalog.json${imgMsg}`);
         return true;
       } finally {
         btn.disabled = false;
