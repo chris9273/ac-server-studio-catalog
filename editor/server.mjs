@@ -363,19 +363,37 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-const PORT = Number(process.env.PORT || 4177);
-server.listen(PORT, '127.0.0.1', () => {
-  const url = `http://127.0.0.1:${PORT}`;
+const PREFERRED_PORT = Number(process.env.PORT || 4177);
+
+function openBrowser(url) {
+  if (process.env.NO_OPEN === '1') return;
+  if (process.platform === 'win32') {
+    spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
+  } else if (process.platform === 'darwin') {
+    spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
+  } else {
+    spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
+  }
+}
+
+server.on('error', (err) => {
+  if (err && err.code === 'EADDRINUSE') {
+    // Port busy — let the OS pick any available local port instead of crashing.
+    server.listen(0, '127.0.0.1');
+    return;
+  }
+  console.error('Server error:', err);
+  process.exit(1);
+});
+
+server.on('listening', () => {
+  const addr = server.address();
+  const actualPort = typeof addr === 'object' && addr ? addr.port : PREFERRED_PORT;
+  const url = `http://127.0.0.1:${actualPort}`;
   console.log(`AC Server Studio Catalog Editor running at ${url}`);
   console.log(`Editing: ${CATALOG_PATH}`);
   console.log('Press Ctrl+C to stop.');
-  if (process.env.NO_OPEN !== '1') {
-    if (process.platform === 'win32') {
-      spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
-    } else if (process.platform === 'darwin') {
-      spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
-    } else {
-      spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
-    }
-  }
+  openBrowser(url);
 });
+
+server.listen(PREFERRED_PORT, '127.0.0.1');
