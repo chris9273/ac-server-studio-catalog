@@ -108,8 +108,8 @@
       "author": "Phoenix77",
       "category": "map",
       "image": "images/map-la-canyons.jpg",
-      "summary": "42 km of iconic San Gabriel Mountain canyon roads north of Los Angeles with 2-way traffic.",
-      "description": "Meticulously modeled real-world California canyon roads featuring fast sweepers, tight hairpins, and scenic mountain overlooks. Includes dedicated two-way traffic layouts.",
+      "summary": "42 km of iconic San Gabriel Mountain canyon roads north of Los Angeles for scenic cruising.",
+      "description": "Meticulously modeled real-world California canyon roads featuring fast sweepers, tight hairpins, and scenic mountain overlooks. Great for freeroam cruises and canyon runs with friends.",
       "siteUrl": "https://www.overtake.gg/downloads/la-canyons.15067/",
       "siteLabel": "OverTake.gg",
       "cmDownloadUrl": "https://www.overtake.gg/downloads/la-canyons.15067/",
@@ -121,7 +121,7 @@
       ],
       "tags": [
         "Canyon",
-        "2-Way Traffic",
+        "Freeroam",
         "California"
       ],
       "installRules": {
@@ -138,7 +138,7 @@
       "category": "map",
       "image": "images/map-pacific-coast.jpg",
       "summary": "23 km scenic recreation of California Highway 1 along the rugged Pacific coastline.",
-      "description": "Sweeping coastal bends, ocean cliffs, and wide-open views along Highway 1. Works great for sunset cruises with two-way AI traffic and CSP WeatherFX.",
+      "description": "Sweeping coastal bends, ocean cliffs, and wide-open views along Highway 1. Works great for sunset cruises with AI traffic and CSP WeatherFX.",
       "siteUrl": "https://www.overtake.gg/downloads/pacific-coast.12087/",
       "siteLabel": "OverTake.gg",
       "cmDownloadUrl": "https://www.overtake.gg/downloads/pacific-coast.12087/",
@@ -146,11 +146,11 @@
       "recommendedAiPreset": "LA Canyons / PCH",
       "installNotes": [
         "Download Pacific Coast from OverTake.gg and drop the archive into the installer below.",
-        "Enable Two-Way Traffic or pick the LA Canyons / PCH preset."
+        "Pick the LA Canyons / PCH preset in AI Traffic & CSP for smooth coastal cruising."
       ],
       "tags": [
         "Coastal Highway",
-        "2-Way Traffic",
+        "Freeroam",
         "Scenic"
       ],
       "installRules": {
