@@ -26,7 +26,11 @@
       "tags": [
         "Freeroam"
       ],
-      "installRules": {}
+      "installRules": {
+        "carPrefixes": [
+          "test"
+        ]
+      }
     },
     {
       "id": "srp-traffic-pack",
