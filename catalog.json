@@ -1,13 +1,6 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-11-29",
-  "allowedDownloadHosts": [
-    "files.shutokorevivalproject.com",
-    "drive.usercontent.google.com",
-    "github.com",
-    "objects.githubusercontent.com",
-    "release-assets.githubusercontent.com"
-  ],
   "mods": [
     {
       "id": "srp-traffic-pack",
@@ -19,13 +12,12 @@
       "description": "The gold-standard low-poly traffic car pack for Assetto Corsa multiplayer freeroam. Features optimized meshes and LODs so you can run 20-30+ AI traffic cars around players without tanking FPS.",
       "siteUrl": "https://shutokorevivalproject.com/",
       "siteLabel": "shutokorevivalproject.com",
-      "directDownloadUrl": "https://files.shutokorevivalproject.com/SRP_Car_Pack_3.6.7z",
-      "cmDownloadUrl": "https://files.shutokorevivalproject.com/SRP_Car_Pack_3.6.7z",
+      "cmDownloadUrl": "https://shutokorevivalproject.com/",
       "cmVersionSource": "ui_json",
       "recommendedAiPreset": "SRP Highway",
       "installNotes": [
-        "Click Download & Install to fetch SRP Car Pack 3.6 (.7z, about 4.8 GB) and install it into assettocorsa/content/cars.",
-        "Extracting a .7z this large works best with 7-Zip installed (7-zip.org).",
+        "Download the SRP Car Pack archive from shutokorevivalproject.com.",
+        "Drag & drop the .7z / .zip archive into the Mod Installer (7-Zip recommended for large archives).",
         "Once installed, it automatically appears in AI Traffic Car Packs so you can add the whole pack in one click."
       ],
       "tags": [
@@ -48,27 +40,221 @@
       "author": "Brun",
       "category": "map",
       "image": "images/map-high-force.jpg",
-      "summary": "Sprawling UK countryside B-roads with built-in 2-way traffic layout and elevation changes.",
-      "description": "One of the best British open-road freeroam maps in Assetto Corsa. Features stone walls, sweeping moorland B-roads, villages, and a built-in two-way AI traffic layout that works brilliantly with AssettoServer.",
+      "summary": "Sprawling UK countryside B-roads for freeroam cruising (does NOT include two-way traffic).",
+      "description": "One of the best British open-road freeroam maps in Assetto Corsa, featuring stone walls, sweeping moorland B-roads, and villages. Note: this standard OverTake.gg release does NOT include a two-way AI traffic layout — install High Force (Onestep) instead if you want two-way traffic built in.",
       "siteUrl": "https://www.overtake.gg/downloads/high-force.30347/",
       "siteLabel": "OverTake.gg",
-      "directDownloadUrl": "https://drive.usercontent.google.com/download?id=1-enIFDr6o2TOF_F-iKn4rlklcgXCPqMS&export=download&confirm=t",
-      "cmDownloadUrl": "https://drive.usercontent.google.com/download?id=1-enIFDr6o2TOF_F-iKn4rlklcgXCPqMS&export=download&confirm=t",
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/high-force.30347/",
       "cmVersionSource": "ui_json",
-      "recommendedAiPreset": "High Force 2-Way",
       "installNotes": [
-        "Click Download & Install to fetch High Force (.zip, about 1.4 GB) and install it into assettocorsa/content/tracks.",
-        "Select the 2-way traffic layout on the Track tab, then click Sync Spline in AI Traffic & CSP."
+        "Download High Force from OverTake.gg and drop the archive into the Mod Installer.",
+        "This base version does NOT include a two-way AI traffic layout. For built-in 2-way traffic, use High Force (Onestep) or install a separate 2-way layout via the Track Layout Installer."
       ],
       "tags": [
         "UK B-Roads",
-        "2-Way Traffic",
+        "Freeroam",
+        "No 2-Way Traffic"
+      ],
+      "installRules": {
+        "trackIds": [
+          "highforce"
+        ],
+        "trackSubstrings": [
+          "high_force"
+        ]
+      }
+    },
+    {
+      "id": "map-high-force-onestep",
+      "name": "High Force (Onestep)",
+      "author": "OnestepUKAC",
+      "category": "map",
+      "image": "images/map-high-force.jpg",
+      "summary": "UK countryside B-roads with two-way AI traffic built in and ready for AssettoServer.",
+      "description": "Onestep's two-way traffic edition of High Force. Features sweeping British moorland B-roads, stone walls, villages, and a built-in two-way AI traffic spline ready for AssettoServer freeroam servers.",
+      "siteUrl": "https://www.patreon.com/OnestepUKAC/posts/try-our-onestep-144971743",
+      "siteLabel": "Patreon (OnestepUKAC)",
+      "cmDownloadUrl": "https://www.patreon.com/OnestepUKAC/posts/try-our-onestep-144971743",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "High Force 2-Way",
+      "installNotes": [
+        "Download the Onestep High Force package from the Patreon post above.",
+        "Drop the archive into the Mod Installer below — two-way traffic is built in.",
+        "Pair with the High Force 2-Way preset on the AI Traffic page."
+      ],
+      "tags": [
+        "UK B-Roads",
+        "2-Way Traffic Built In",
         "Freeroam"
       ],
       "installRules": {
         "trackSubstrings": [
-          "high_force",
-          "highforce"
+          "shfy_highforce",
+          "onestep_highforce"
+        ]
+      }
+    },
+    {
+      "id": "map-mt-akina",
+      "name": "Mt Akina (Yaseone Pass / Route 33)",
+      "author": "Project Touge / Community",
+      "category": "map",
+      "image": "",
+      "summary": "Iconic Japanese touge mountain pass — pair with the separate Two-Way Traffic Layout for AssettoServer AI.",
+      "description": "Detailed 2022 recreation of Mt. Akina (Haruna / Yaseone Pass, Route 33) in Gunma, Japan. Download the base track first, then install the separate Two-Way Traffic Layout using the Track Layout Installer for live two-way AI traffic.",
+      "siteUrl": "https://www.overtake.gg/downloads/akina-2022-yaseone-pass-route-33.53199/",
+      "siteLabel": "OverTake.gg",
+      "extraLinks": [
+        {
+          "label": "Two-Way Traffic Layout",
+          "url": "https://www.overtake.gg/downloads/2-way-traffic-for-mt-akina.80635/"
+        }
+      ],
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/akina-2022-yaseone-pass-route-33.53199/",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "LA Canyons / PCH",
+      "installNotes": [
+        "1. Download the base Mt Akina track from OverTake.gg and drop it into the Mod Installer.",
+        "2. Download the separate Two-Way Traffic Layout using the amber button above.",
+        "3. Use the Track Layout Installer below (select Mt Akina as the Target Track) to install the 2-way traffic layout."
+      ],
+      "tags": [
+        "Touge",
+        "Japan",
+        "2-Way Traffic Layout"
+      ],
+      "installRules": {
+        "trackSubstrings": [
+          "akina"
+        ]
+      }
+    },
+    {
+      "id": "map-lake-louise",
+      "name": "Lake Louise (50 km Free Roam)",
+      "author": "Nicole",
+      "category": "map",
+      "image": "",
+      "summary": "50 km Canadian Rocky Mountains open-world loop — pair with the separate Two-Way Traffic Layout.",
+      "description": "One of Assetto Corsa's classic mountain freeroam maps with 50 km of sweeping alpine highways, lakes, tunnels, and elevation changes. Pair with the OverTake.gg Two-Way Traffic Layout for AssettoServer AI traffic.",
+      "siteUrl": "https://www.assettoworld.com/track/lake-louise-208-50km-mp-free-roam",
+      "siteLabel": "AssettoWorld",
+      "extraLinks": [
+        {
+          "label": "Two-Way Traffic Layout",
+          "url": "https://www.overtake.gg/downloads/2-way-traffic-layout-for-lake-louise.28767/"
+        }
+      ],
+      "cmDownloadUrl": "https://www.assettoworld.com/track/lake-louise-208-50km-mp-free-roam",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "LA Canyons / PCH",
+      "installNotes": [
+        "1. Download Lake Louise 2.08 (50 km MP Free Roam) from AssettoWorld and drop it into the Mod Installer.",
+        "2. Download the Two-Way Traffic Layout from OverTake.gg using the button above.",
+        "3. Use the Track Layout Installer below (select Lake Louise as Target Track) to add the 2-way traffic layout."
+      ],
+      "tags": [
+        "Mountain Freeroam",
+        "50 km",
+        "2-Way Traffic Layout"
+      ],
+      "installRules": {
+        "trackSubstrings": [
+          "lake_louise",
+          "lakelouise"
+        ]
+      }
+    },
+    {
+      "id": "map-fonteny",
+      "name": "Fonteny",
+      "author": "Fat-Alfie",
+      "category": "map",
+      "image": "",
+      "summary": "26 km French countryside road circuit — pair with the separate Two-Way Traffic Layout for freeroam AI.",
+      "description": "Fat-Alfie's acclaimed 26 km road course set in the French countryside (Parc Naturel Regional du Morvan). Install the base track first, then add the separate Two-Way Traffic Layout via the Track Layout Installer for 2-way AI traffic.",
+      "siteUrl": "https://www.overtake.gg/downloads/fonteny.30137/",
+      "siteLabel": "OverTake.gg",
+      "extraLinks": [
+        {
+          "label": "Two-Way Traffic Layout",
+          "url": "https://www.overtake.gg/downloads/2-way-traffic-layout-for-fonteny.30375/"
+        }
+      ],
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/fonteny.30137/",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "High Force 2-Way",
+      "installNotes": [
+        "1. Download Fonteny from OverTake.gg and drop it into the Mod Installer.",
+        "2. Download the Two-Way Traffic Layout for Fonteny using the button above.",
+        "3. Use the Track Layout Installer below (select Fonteny as Target Track) to merge the 2-way layout."
+      ],
+      "tags": [
+        "French Countryside",
+        "26 km",
+        "2-Way Traffic Layout"
+      ],
+      "installRules": {
+        "trackSubstrings": [
+          "fonteny"
+        ]
+      }
+    },
+    {
+      "id": "map-santa-monica-mountains",
+      "name": "Santa Monica Mountains",
+      "author": "Community",
+      "category": "map",
+      "image": "",
+      "summary": "Malibu canyon road network with two-way traffic built in (requires CSP GrassFX & New AI Behavior).",
+      "description": "Photogrammetry-based canyon road network in the hills above Malibu, California, featuring Tuna Canyon, Saddle Peak, and built-in two-way freeroam traffic.",
+      "siteUrl": "https://www.overtake.gg/downloads/santa-monica-mountains.47443/",
+      "siteLabel": "OverTake.gg",
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/santa-monica-mountains.47443/",
+      "cmVersionSource": "ui_json",
+      "recommendedAiPreset": "LA Canyons / PCH",
+      "installNotes": [
+        "Download Santa Monica Mountains from OverTake.gg and drop the archive into the Mod Installer (two-way traffic is built in).",
+        "Requires Content Manager and Custom Shaders Patch (CSP) with GrassFX enabled.",
+        "Requires CSP New AI Behavior with 'AI Flood' and 'Get back to race after pitting' enabled for Freeroam modes — two-way traffic won't work without this.",
+        "Recommended visuals: Sol Weather 'Haze' preset, 13:30 time of day, and standard Sol PP filter."
+      ],
+      "tags": [
+        "California Canyon",
+        "2-Way Traffic Built In",
+        "Freeroam"
+      ],
+      "installRules": {
+        "trackSubstrings": [
+          "santa_monica",
+          "santamonica"
+        ]
+      }
+    },
+    {
+      "id": "map-arrabassada",
+      "name": "Arrabassada",
+      "author": "Virtual Recreations Studio",
+      "category": "map",
+      "image": "",
+      "summary": "Technical 5.25 km Spanish mountain road near Barcelona (two-way traffic may be built in — untested).",
+      "description": "Detailed recreation of the famous BP-1417 mountain road connecting Barcelona and Sant Cugat del Valles. Includes a freeroam layout (two-way AssettoServer AI traffic compatibility is not yet tested).",
+      "siteUrl": "https://www.overtake.gg/downloads/arrabassada.56848/",
+      "siteLabel": "OverTake.gg",
+      "cmDownloadUrl": "https://www.overtake.gg/downloads/arrabassada.56848/",
+      "cmVersionSource": "ui_json",
+      "installNotes": [
+        "Download Arrabassada from OverTake.gg and drop the archive into the Mod Installer.",
+        "Note: Two-way traffic may be built in, but AssettoServer AI spline compatibility has not yet been tested."
+      ],
+      "tags": [
+        "Spanish Touge",
+        "Mountain Road",
+        "Untested 2-Way"
+      ],
+      "installRules": {
+        "trackSubstrings": [
+          "arrabassada"
         ]
       }
     },
@@ -88,7 +274,7 @@
       "installNotes": [
         "Download the main SRP track release from shutokorevivalproject.com.",
         "Drop the .7z / .zip archive into the installer below (large archive - give it a moment to extract).",
-        "Use the SRP Highway preset in AI Traffic & CSP for ideal multi-lane expressway speeds."
+        "Use the SRP Highway preset on the AI Traffic page for ideal multi-lane expressway speeds."
       ],
       "tags": [
         "Tokyo Highway",
@@ -117,7 +303,7 @@
       "recommendedAiPreset": "LA Canyons / PCH",
       "installNotes": [
         "Download LA Canyons from OverTake.gg and drag-and-drop the archive below.",
-        "Pair with the LA Canyons / PCH preset in AI Traffic & CSP for smooth canyon cornering."
+        "Pair with the LA Canyons / PCH preset on the AI Traffic page for smooth canyon cornering."
       ],
       "tags": [
         "Canyon",
@@ -146,7 +332,7 @@
       "recommendedAiPreset": "LA Canyons / PCH",
       "installNotes": [
         "Download Pacific Coast from OverTake.gg and drop the archive into the installer below.",
-        "Pick the LA Canyons / PCH preset in AI Traffic & CSP for smooth coastal cruising."
+        "Pick the LA Canyons / PCH preset on the AI Traffic page for smooth coastal cruising."
       ],
       "tags": [
         "Coastal Highway",

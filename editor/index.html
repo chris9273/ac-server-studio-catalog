@@ -427,9 +427,8 @@
             </div>
           </div>
           <div class="field">
-            <label>Direct Download URL (optional, https:// archive)</label>
-            <input type="url" id="f_directUrl" value="${esc(mod.directDownloadUrl || '')}" placeholder="https://..." />
-            ${!hostAllowed ? `<div class="warn-inline">Host "${esc(directHost)}" is not in allowedDownloadHosts. <button type="button" id="allowHostBtn" style="min-height:26px;padding:0 8px">Add host</button></div>` : ''}
+            <label>Extra Links (optional — one per line: <code>Label | https://...</code>, e.g. Two-Way Traffic Layout)</label>
+            <textarea id="f_extraLinks" rows="3" placeholder="Two-Way Traffic Layout | https://www.overtake.gg/downloads/...">${esc((mod.extraLinks || []).map((l) => `${l.label} | ${l.url}`).join('\n'))}</textarea>
           </div>
           <div class="grid-3">
             <div class="field">
@@ -522,19 +521,22 @@
       bind('f_notes', (v) => { mod.installNotes = v.split(/\r?\n/).map((s) => s.trim()).filter(Boolean); });
       bind('f_siteUrl', (v) => { mod.siteUrl = v; });
       bind('f_siteLabel', (v) => { mod.siteLabel = v; });
-      bind('f_directUrl', (v) => { mod.directDownloadUrl = v || undefined; });
+      bind('f_extraLinks', (v) => {
+        const links = v
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => {
+            const [label, ...rest] = line.split('|');
+            return { label: (label || '').trim(), url: rest.join('|').trim() };
+          })
+          .filter((l) => l.label && l.url.startsWith('https://'));
+        if (links.length > 0) mod.extraLinks = links;
+        else delete mod.extraLinks;
+      });
       bind('f_cmUrl', (v) => { mod.cmDownloadUrl = v || undefined; });
       $('f_cmVerSrc').onchange = (e) => { mod.cmVersionSource = e.target.value || undefined; touch(); };
       bind('f_cmVer', (v) => { mod.cmVersion = v || undefined; });
-
-      if ($('allowHostBtn')) {
-        $('allowHostBtn').onclick = () => {
-          state.catalog.allowedDownloadHosts = [...new Set([...(state.catalog.allowedDownloadHosts || []), directHost])];
-          touch();
-          renderEditor();
-          toast(`Added ${directHost} to allowed hosts`);
-        };
-      }
 
       for (const k of ['carPrefixes', 'carIds', 'carSubstrings', 'trackPrefixes', 'trackIds', 'trackSubstrings']) {
         bind('r_' + k, (v) => {
