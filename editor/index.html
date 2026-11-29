@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC Server Studio — Catalog Editor</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131824;
+      --surface-2: #0f131c;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --red: #dc2626;
+      --red-hi: #ef4444;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    :root.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-hi: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      height: 58px;
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+    .dot { width: 28px; height: 28px; border-radius: 9px; background: var(--red); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; }
+    .sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .pill.dirty { border-color: rgba(245,158,11,.5); background: rgba(245,158,11,.12); color: #fbbf24; }
+    .pill.clean { border-color: rgba(16,185,129,.4); background: rgba(16,185,129,.12); color: #34d399; }
+    button {
+      font: inherit; font-size: 12px; font-weight: 600; min-height: 36px; padding: 0 13px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background .15s, border-color .15s, transform .12s;
+    }
+    button:hover:not(:disabled) { border-color: var(--border-hi); background: rgba(148,163,184,.12); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--red-hi); border-color: var(--red-hi); }
+    button.ok { background: rgba(16,185,129,.18) !important; border-color: rgba(16,185,129,.6) !important; color: #34d399 !important; transform: scale(1.02); }
+    button.danger { color: #f87171; border-color: rgba(239,68,68,.35); }
+    button.danger:hover:not(:disabled) { background: rgba(239,68,68,.15); }
+
+    .layout { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; }
+    aside {
+      border-right: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .aside-top { padding: 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%; font: inherit; font-size: 12.5px; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--red-hi); }
+    textarea { resize: vertical; min-height: 76px; line-height: 1.45; }
+
+    .mod-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mod-item {
+      padding: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+    }
+    .mod-item:hover { border-color: var(--border-hi); }
+    .mod-item.active { border-color: var(--red-hi); background: rgba(220,38,38,.12); }
+    .mod-thumb {
+      width: 54px; height: 34px; border-radius: 7px; object-fit: cover;
+      background: #0f172a; flex-shrink: 0; border: 1px solid var(--border);
+    }
+    .mod-meta { min-width: 0; flex: 1; }
+    .mod-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mod-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    main { overflow-y: auto; padding: 20px 24px 60px; }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card h2 { margin: 0; font-size: 14px; font-weight: 700; }
+    .help { font-size: 11.5px; color: var(--muted); margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
+    .count { font-weight: 500; font-size: 11px; }
+    .count.bad { color: #f87171; }
+    .preview-box {
+      display: flex; gap: 14px; align-items: center; padding: 10px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--bg);
+    }
+    .preview-img { width: 160px; height: 92px; border-radius: 9px; object-fit: cover; background: #0f172a; border: 1px solid var(--border); }
+    .errors {
+      padding: 12px 14px; border-radius: 12px; background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.45); color: #fca5a5; font-size: 12px;
+    }
+    .errors ul { margin: 6px 0 0; padding-left: 18px; }
+    .warn-inline {
+      font-size: 11px; color: #fbbf24; display: flex; align-items: center; gap: 8px; margin-top: 2px;
+    }
+    .toast-wrap {
+      position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 50;
+    }
+    .toast {
+      padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border-hi); box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+    .toast.ok { border-color: rgba(16,185,129,.55); color: #34d399; }
+    .toast.err { border-color: rgba(239,68,68,.55); color: #fca5a5; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { max-height: 260px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot">AC</div>
+      <div>
+        <div>Catalog Editor</div>
+        <div class="sub" id="repoSub">ac-server-studio-catalog</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pill" id="gitPill">Checking git...</span>
+      <button id="pullBtn" title="git pull --rebase origin main">Pull</button>
+      <button id="saveBtn" class="primary">Save catalog.json</button>
+      <button id="pushBtn">Commit &amp; Push</button>
+      <button id="themeBtn" title="Toggle Dark/Light theme">Theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <div class="aside-top">
+        <div class="row">
+          <input type="text" id="searchInput" placeholder="Search mods..." />
+          <button id="addModBtn" class="primary" style="flex-shrink:0">+ Add</button>
+        </div>
+        <div class="row">
+          <select id="catFilter">
+            <option value="all">All categories</option>
+            <option value="traffic-pack">Traffic Packs</option>
+            <option value="map">Maps</option>
+            <option value="car-pack">Car Packs</option>
+            <option value="tool">Tools</option>
+          </select>
+          <button id="hostsViewBtn" style="flex-shrink:0">Hosts</button>
+        </div>
+      </div>
+      <div class="mod-list" id="modList"></div>
+    </aside>
+
+    <main>
+      <div class="container" id="editorRoot"></div>
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script>
+    const state = {
+      catalog: null,
+      images: [],
+      git: { branch: 'main', changes: [] },
+      selectedId: null,
+      view: 'mod', // 'mod' | 'hosts'
+      dirty: false,
+      errors: [],
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg, kind = 'ok') {
+      const el = document.createElement('div');
+      el.className = `toast ${kind}`;
+      el.textContent = msg;
+      $('toasts').appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function flashBtn(btn, label) {
+      const orig = btn.textContent;
+      btn.classList.add('ok');
+      btn.textContent = label;
+      setTimeout(() => {
+        btn.classList.remove('ok');
+        btn.textContent = orig;
+      }, 1500);
+    }
+
+    function updateHeader() {
+      const pill = $('gitPill');
+      const count = state.git.changes?.length || 0;
+      if (state.dirty) {
+        pill.className = 'pill dirty';
+        pill.textContent = 'Unsaved edits';
+      } else if (count > 0) {
+        pill.className = 'pill dirty';
+        pill.textContent = `${state.git.branch} · ${count} uncommitted`;
+      } else {
+        pill.className = 'pill clean';
+        pill.textContent = `${state.git.branch} · synced`;
+      }
+      $('saveBtn').textContent = state.dirty ? 'Save catalog.json *' : 'Save catalog.json';
+    }
+
+    function imgSrc(img) {
+      if (!img) return '';
+      return img.startsWith('http') ? img : '/' + img.replace(/^\/+/, '');
+    }
+
+    function renderList() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const cat = $('catFilter').value;
+      const list = $('modList');
+      list.innerHTML = '';
+      const mods = (state.catalog?.mods || []).filter((m) => {
+        if (cat !== 'all' && m.category !== cat) return false;
+        if (!q) return true;
+        return (
+          m.name.toLowerCase().includes(q) ||
+          m.id.toLowerCase().includes(q) ||
+          m.author.toLowerCase().includes(q)
+        );
+      });
+      for (const m of mods) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mod-item' + (state.view === 'mod' && state.selectedId === m.id ? ' active' : '');
+        btn.innerHTML = `
+          <img class="mod-thumb" src="${imgSrc(m.image)}" alt="" onerror="this.style.visibility='hidden'" />
+          <div class="mod-meta">
+            <div class="mod-name">${esc(m.name || m.id)}</div>
+            <div class="mod-sub">${esc(m.category)} · ${esc(m.author || 'Unknown')}</div>
+          </div>
+        `;
+        btn.onclick = () => {
+          state.view = 'mod';
+          state.selectedId = m.id;
+          renderList();
+          renderEditor();
+        };
+        list.appendChild(btn);
+      }
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getHost(url) {
+      try { return new URL(url).hostname.toLowerCase(); } catch { return ''; }
+    }
+
+    function renderEditor() {
+      const root = $('editorRoot');
+      root.innerHTML = '';
+
+      if (state.errors.length > 0) {
+        const errDiv = document.createElement('div');
+        errDiv.className = 'errors';
+        errDiv.innerHTML = `<strong>Fix these before saving:</strong><ul>${state.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`;
+        root.appendChild(errDiv);
+      }
+
+      if (state.view === 'hosts') {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-head">
+            <h2>Allowed Direct-Download Hosts</h2>
+            <button id="backToModsBtn">Back to Mod</button>
+          </div>
+          <p class="help">AC Server Studio only allows automatic direct downloads from hostnames listed here (one hostname per line).</p>
+          <textarea id="hostsText" rows="8">${esc((state.catalog.allowedDownloadHosts || []).join('\n'))}</textarea>
+        `;
+        root.appendChild(card);
+        $('backToModsBtn').onclick = () => { state.view = 'mod'; renderList(); renderEditor(); };
+        $('hostsText').oninput = (e) => {
+          state.catalog.allowedDownloadHosts = e.target.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+          state.dirty = true;
+          updateHeader();
+        };
+        return;
+      }
+
+      const mod = state.catalog?.mods?.find((m) => m.id === state.selectedId);
+      if (!mod) {
+        root.innerHTML = '<div class="card"><p class="help">Select a mod on the left or click <strong>+ Add</strong> to create one.</p></div>';
+        return;
+      }
+
+      const rules = mod.installRules || (mod.installRules = {});
+      const directHost = mod.directDownloadUrl ? getHost(mod.directDownloadUrl) : '';
+      const hostAllowed = !directHost || (state.catalog.allowedDownloadHosts || []).includes(directHost);
+
+      root.innerHTML += `
+        <div class="card">
+          <div class="card-head">
+            <h2>${esc(mod.name || 'New Mod')}</h2>
+            <div class="row">
+              <button id="dupBtn">Duplicate</button>
+              <button id="delBtn" class="danger">Delete Mod</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>ID (slug, lowercase)</label>
+              <input type="text" id="f_id" value="${esc(mod.id)}" placeholder="map-my-track" />
+            </div>
+            <div class="field">
+              <label>Name</label>
+              <input type="text" id="f_name" value="${esc(mod.name)}" />
+            </div>
+            <div class="field">
+              <label>Author</label>
+              <input type="text" id="f_author" value="${esc(mod.author)}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Category</label>
+              <select id="f_category">
+                <option value="traffic-pack" ${mod.category === 'traffic-pack' ? 'selected' : ''}>traffic-pack</option>
+                <option value="map" ${mod.category === 'map' ? 'selected' : ''}>map</option>
+                <option value="car-pack" ${mod.category === 'car-pack' ? 'selected' : ''}>car-pack</option>
+                <option value="tool" ${mod.category === 'tool' ? 'selected' : ''}>tool</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Recommended AI Preset (optional)</label>
+              <input type="text" id="f_aiPreset" value="${esc(mod.recommendedAiPreset || '')}" placeholder="e.g. SRP Highway" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Card Image</h2>
+          <div class="preview-box">
+            <img id="imgPreview" class="preview-img" src="${imgSrc(mod.image)}" alt="" />
+            <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+              <div class="row">
+                <input type="text" id="f_image" value="${esc(mod.image)}" placeholder="images/my-mod.jpg or https://..." />
+                <select id="imgPicker" style="max-width:210px">
+                  <option value="">Pick existing...</option>
+                  ${state.images.map((p) => `<option value="${esc(p)}" ${mod.image === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="row">
+                <input type="file" id="imgUpload" accept="image/jpeg,image/png,image/webp" style="display:none" />
+                <button type="button" id="uploadBtn">Upload image to images/</button>
+                <span class="help">Saves into <code>images/</code> and links automatically.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Descriptions &amp; Install Notes</h2>
+          <div class="field">
+            <label><span>Summary (10–180 chars)</span><span class="count" id="c_summary">${(mod.summary || '').length}/180</span></label>
+            <input type="text" id="f_summary" value="${esc(mod.summary)}" />
+          </div>
+          <div class="field">
+            <label><span>Description (20–1000 chars)</span><span class="count" id="c_desc">${(mod.description || '').length}/1000</span></label>
+            <textarea id="f_description" rows="4">${esc(mod.description)}</textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Tags (comma-separated, 1–6)</label>
+              <input type="text" id="f_tags" value="${esc((mod.tags || []).join(', '))}" placeholder="Freeroam, 2-Way Traffic" />
+            </div>
+            <div class="field">
+              <label>Install Notes (one step per line)</label>
+              <textarea id="f_notes" rows="3">${esc((mod.installNotes || []).join('\n'))}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Links &amp; Content Manager Downloads</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label>Website URL (https://)</label>
+              <input type="url" id="f_siteUrl" value="${esc(mod.siteUrl)}" />
+            </div>
+            <div class="field">
+              <label>Website Label</label>
+              <input type="text" id="f_siteLabel" value="${esc(mod.siteLabel)}" placeholder="OverTake.gg" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Direct Download URL (optional, https:// archive)</label>
+            <input type="url" id="f_directUrl" value="${esc(mod.directDownloadUrl || '')}" placeholder="https://..." />
+            ${!hostAllowed ? `<div class="warn-inline">Host "${esc(directHost)}" is not in allowedDownloadHosts. <button type="button" id="allowHostBtn" style="min-height:26px;padding:0 8px">Add host</button></div>` : ''}
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>CM Download URL (optional)</label>
+              <input type="url" id="f_cmUrl" value="${esc(mod.cmDownloadUrl || '')}" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label>CM Version Source</label>
+              <select id="f_cmVerSrc">
+                <option value="" ${!mod.cmVersionSource ? 'selected' : ''}>(default)</option>
+                <option value="ui_json" ${mod.cmVersionSource === 'ui_json' ? 'selected' : ''}>ui_json</option>
+                <option value="fixed" ${mod.cmVersionSource === 'fixed' ? 'selected' : ''}>fixed</option>
+                <option value="none" ${mod.cmVersionSource === 'none' ? 'selected' : ''}>none</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>CM Fixed Version (optional)</label>
+              <input type="text" id="f_cmVer" value="${esc(mod.cmVersion || '')}" placeholder="e.g. 1.2" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Install Detection Rules</h2>
+          <p class="help">Comma-separated folder prefixes, exact IDs, or substrings used to detect if the mod is installed.</p>
+          <div class="grid-3">
+            <div class="field"><label>carPrefixes</label><input type="text" id="r_carPrefixes" value="${esc((rules.carPrefixes || []).join(', '))}" /></div>
+            <div class="field"><label>carIds</label><input type="text" id="r_carIds" value="${esc((rules.carIds || []).join(', '))}" /></div>
+            <div class="field"><label>carSubstrings</label><input type="text" id="r_carSubstrings" value="${esc((rules.carSubstrings || []).join(', '))}" /></div>
+            <div class="field"><label>trackPrefixes</label><input type="text" id="r_trackPrefixes" value="${esc((rules.trackPrefixes || []).join(', '))}" /></div>
+            <div class="field"><label>trackIds</label><input type="text" id="r_trackIds" value="${esc((rules.trackIds || []).join(', '))}" /></div>
+            <div class="field"><label>trackSubstrings</label><input type="text" id="r_trackSubstrings" value="${esc((rules.trackSubstrings || []).join(', '))}" /></div>
+          </div>
+        </div>
+      `;
+
+      const touch = () => { state.dirty = true; updateHeader(); };
+      const bind = (id, fn) => $(id).addEventListener('input', (e) => { fn(e.target.value); touch(); });
+
+      bind('f_id', (v) => { mod.id = v.trim(); state.selectedId = mod.id; renderList(); });
+      bind('f_name', (v) => { mod.name = v; renderList(); });
+      bind('f_author', (v) => { mod.author = v; renderList(); });
+      $('f_category').onchange = (e) => { mod.category = e.target.value; touch(); renderList(); };
+      bind('f_aiPreset', (v) => { mod.recommendedAiPreset = v || undefined; });
+      bind('f_image', (v) => { mod.image = v; $('imgPreview').src = imgSrc(v); renderList(); });
+      $('imgPicker').onchange = (e) => {
+        if (!e.target.value) return;
+        mod.image = e.target.value;
+        $('f_image').value = mod.image;
+        $('imgPreview').src = imgSrc(mod.image);
+        touch();
+        renderList();
+      };
+      $('uploadBtn').onclick = () => $('imgUpload').click();
+      $('imgUpload').onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const res = await fetch('/api/upload-image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ filename: mod.id ? `${mod.id}${file.name.slice(file.name.lastIndexOf('.'))}` : file.name, dataUrl: reader.result }),
+          }).then((r) => r.json());
+          if (!res.ok) { toast(res.error || 'Upload failed', 'err'); return; }
+          state.images = res.images;
+          state.git = res.git;
+          mod.image = res.path;
+          touch();
+          renderList();
+          renderEditor();
+          toast(`Uploaded ${res.path}`);
+        };
+        reader.readAsDataURL(file);
+      };
+
+      bind('f_summary', (v) => {
+        mod.summary = v;
+        const el = $('c_summary');
+        el.textContent = `${v.length}/180`;
+        el.className = 'count' + (v.length < 10 || v.length > 180 ? ' bad' : '');
+      });
+      bind('f_description', (v) => {
+        mod.description = v;
+        const el = $('c_desc');
+        el.textContent = `${v.length}/1000`;
+        el.className = 'count' + (v.length < 20 || v.length > 1000 ? ' bad' : '');
+      });
+      bind('f_tags', (v) => { mod.tags = v.split(',').map((s) => s.trim()).filter(Boolean); });
+      bind('f_notes', (v) => { mod.installNotes = v.split(/\r?\n/).map((s) => s.trim()).filter(Boolean); });
+      bind('f_siteUrl', (v) => { mod.siteUrl = v; });
+      bind('f_siteLabel', (v) => { mod.siteLabel = v; });
+      bind('f_directUrl', (v) => { mod.directDownloadUrl = v || undefined; });
+      bind('f_cmUrl', (v) => { mod.cmDownloadUrl = v || undefined; });
+      $('f_cmVerSrc').onchange = (e) => { mod.cmVersionSource = e.target.value || undefined; touch(); };
+      bind('f_cmVer', (v) => { mod.cmVersion = v || undefined; });
+
+      if ($('allowHostBtn')) {
+        $('allowHostBtn').onclick = () => {
+          state.catalog.allowedDownloadHosts = [...new Set([...(state.catalog.allowedDownloadHosts || []), directHost])];
+          touch();
+          renderEditor();
+          toast(`Added ${directHost} to allowed hosts`);
+        };
+      }
+
+      for (const k of ['carPrefixes', 'carIds', 'carSubstrings', 'trackPrefixes', 'trackIds', 'trackSubstrings']) {
+        bind('r_' + k, (v) => {
+          const list = v.split(',').map((s) => s.trim()).filter(Boolean);
+          if (list.length > 0) rules[k] = list;
+          else delete rules[k];
+        });
+      }
+
+      $('dupBtn').onclick = () => {
+        const copy = structuredClone(mod);
+        copy.id = `${mod.id}-copy`;
+        copy.name = `${mod.name} (Copy)`;
+        state.catalog.mods.push(copy);
+        state.selectedId = copy.id;
+        touch();
+        renderList();
+        renderEditor();
+      };
+      $('delBtn').onclick = () => {
+        if (!confirm(`Remove "${mod.name || mod.id}" from catalog.json?`)) return;
+        state.catalog.mods = state.catalog.mods.filter((m) => m.id !== mod.id);
+        state.selectedId = state.catalog.mods[0]?.id || null;
+        touch();
+        renderList();
+        renderEditor();
+      };
+    }
+
+    async function saveCatalog() {
+      const btn = $('saveBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/catalog', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state.catalog),
+        }).then((r) => r.json());
+        if (!res.ok) {
+          state.errors = res.errors || [res.error || 'Validation failed'];
+          renderEditor();
+          toast('Fix validation errors before saving', 'err');
+          return false;
+        }
+        state.errors = [];
+        state.catalog = res.catalog;
+        state.git = res.git;
+        state.dirty = false;
+        updateHeader();
+        renderList();
+        renderEditor();
+        flashBtn(btn, 'Saved!');
+        toast('Saved catalog.json');
+        return true;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function load() {
+      const data = await fetch('/api/catalog').then((r) => r.json());
+      state.catalog = data.catalog;
+      state.images = data.images || [];
+      state.git = data.git || { branch: 'main', changes: [] };
+      state.selectedId = state.catalog.mods?.[0]?.id || null;
+      $('repoSub').textContent = data.repoRoot;
+      updateHeader();
+      renderList();
+      renderEditor();
+    }
+
+    $('searchInput').oninput = renderList;
+    $('catFilter').onchange = renderList;
+    $('hostsViewBtn').onclick = () => { state.view = 'hosts'; renderList(); renderEditor(); };
+    $('addModBtn').onclick = () => {
+      const id = `new-mod-${Date.now().toString().slice(-4)}`;
+      state.catalog.mods.unshift({
+        id,
+        name: 'New Mod',
+        author: 'Author',
+        category: 'map',
+        image: state.images[0] || 'images/new-mod.jpg',
+        summary: 'Short one-line summary of what this mod adds.',
+        description: 'Longer description shown on the mod details page explaining why players will enjoy it.',
+        siteUrl: 'https://www.overtake.gg/',
+        siteLabel: 'OverTake.gg',
+        cmVersionSource: 'ui_json',
+        installNotes: ['Download the archive from the link above and drag-and-drop it into AC Server Studio.'],
+        tags: ['Freeroam'],
+        installRules: {},
+      });
+      state.view = 'mod';
+      state.selectedId = id;
+      state.dirty = true;
+      updateHeader();
+      renderList();
+      renderEditor();
+    };
+
+    $('saveBtn').onclick = () => void saveCatalog();
+
+    $('pullBtn').onclick = async () => {
+      const btn = $('pullBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/git-pull', { method: 'POST' }).then((r) => r.json());
+        if (!res.ok) { toast(res.error || 'Pull failed', 'err'); return; }
+        state.catalog = res.catalog;
+        state.images = res.images;
+        state.git = res.git;
+        state.dirty = false;
+        updateHeader();
+        renderList();
+        renderEditor();
+        flashBtn(btn, 'Pulled!');
+        toast(res.output);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $('pushBtn').onclick = async () => {
+      if (state.dirty) {
+        const ok = await saveCatalog();
+        if (!ok) return;
+      }
+      const msg = prompt('Commit message for GitHub push:', `Update mods catalog (${new Date().toISOString().slice(0, 10)})`);
+      if (msg === null) return;
+      const btn = $('pushBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/git-push', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg }),
+        }).then((r) => r.json());
+        if (!res.ok) { toast(res.error || 'Push failed', 'err'); return; }
+        state.git = res.git;
+        updateHeader();
+        flashBtn(btn, 'Pushed!');
+        toast('Committed & pushed to GitHub!');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    $('themeBtn').onclick = () => {
+      document.documentElement.classList.toggle('light');
+      localStorage.setItem('catalog-editor-theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    };
+    if (localStorage.getItem('catalog-editor-theme') === 'light') {
+      document.documentElement.classList.add('light');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        void saveCatalog();
+      }
+    });
+
+    void load();
+  </script>
+</body>
+</html>
