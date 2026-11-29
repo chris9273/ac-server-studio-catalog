@@ -10,29 +10,6 @@
   ],
   "mods": [
     {
-      "id": "new-mod-8013",
-      "name": "New Mod",
-      "author": "Author",
-      "category": "map",
-      "image": "images/new-mod-8013.png",
-      "summary": "Short one-line summary of what this mod adds.",
-      "description": "Longer description shown on the mod details page explaining why players will enjoy it.",
-      "siteUrl": "https://www.overtake.gg/",
-      "siteLabel": "OverTake.gg",
-      "cmVersionSource": "ui_json",
-      "installNotes": [
-        "Download the archive from the link above and drag-and-drop it into AC Server Studio."
-      ],
-      "tags": [
-        "Freeroam"
-      ],
-      "installRules": {
-        "carPrefixes": [
-          "test"
-        ]
-      }
-    },
-    {
       "id": "srp-traffic-pack",
       "name": "Shutoko Revival Project Traffic Pack",
       "author": "SRP Community",
